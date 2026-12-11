@@ -33,3 +33,6 @@ reports/ode_experiment/
 
 # Regenerated sensitivity validation outputs; small verified snapshots live in reports/
 reports/sensitivity_experiment/
+
+# Regenerable local admissibility geometry experiment
+reports/admissibility_experiment/

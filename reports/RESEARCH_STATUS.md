@@ -54,3 +54,12 @@ The control and coefficient variational equations were derived and implemented; 
 - Statistically defined information geometry, Fisher information, and more advanced transport analysis only after the relevant probability model is specified.
 
 The mathematical sensitivity equations, the bootstrap, and empirical 1D Wasserstein calculations are established methods. Their existence alone is not a novel research contribution.
+
+
+## December 2026: local admissibility geometry (implemented pilot)
+
+New code: [admissibility_geometry.py](../code/admissibility_geometry.py), [run_admissibility_experiment.py](../code/run_admissibility_experiment.py), and [test_admissibility_geometry.py](../code/test_admissibility_geometry.py).
+
+The pilot fixes a random control realization and defines a 2-parameter bounded family of ODE interventions. Membership in this family is guaranteed for windows explicitly generated from permitted interventions. For synthetic perturbations, the code computes **distance to a linearized tangent space** and Jacobian response; it does **not** prove global inadmissibility. Linear and additive-quadratic ridge baselines use shared pre-regime training data; unseen evaluation control seeds are 3000 onward. Off-tangent samples have no generator-assigned physical next-value target.
+
+[Read the mathematical protocol](../docs/ADMISSIBILITY_AND_TANGENT_GEOMETRY.md) and [run instructions](../README.md). **Not yet completed:** full constrained nonlinear projection, a transport-based admissibility criterion, Schrödinger bridge path measures, analytic continuation, generator-informed regularizer, or ODE-trained GRU/LSTM/Transformer comparisons.
