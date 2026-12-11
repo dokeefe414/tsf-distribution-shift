@@ -50,10 +50,18 @@ class TestAdmissibilityGeometry(unittest.TestCase):
         self.assertLess(tangent_distance(on, self.geo), 1e-10)
 
     def test_generator_finite_response_tangent_limit(self):
-        for step in (0.01, 0.005):
-            window, _ = sample_window(self.cfg, control_offset=step)
-            error = np.linalg.norm((window-self.geo["window"])/step-self.geo["jacobian"][:, 0])
-            self.assertLess(error, 0.02)
+        # Centered differences cancel the first-order finite-amplitude bias.
+        # Refinement is checked independently of the magnitude of the state
+        # response; the generator can be quite sensitive near this operating point.
+        errors = []
+        for h in (0.004, 0.002, 0.001):
+            plus, _ = sample_window(self.cfg, control_offset=h)
+            minus, _ = sample_window(self.cfg, control_offset=-h)
+            numerical = (plus - minus) / (2*h)
+            errors.append(float(np.linalg.norm(numerical-self.geo["jacobian"][:, 0])))
+        self.assertGreater(errors[0], errors[1])
+        self.assertGreater(errors[1], errors[2])
+        self.assertLess(errors[-1], 0.01)
 
     def test_off_distance_is_not_exact_nonreachability_proof(self):
         # An actual nonlinear admissible window can deviate from the LINEAR tangent.
